@@ -1,0 +1,15 @@
+.shell { height: 100%; overflow: hidden; }
+
+.main {
+  position: fixed;
+  top: var(--header-height);
+  right: 0; bottom: 0;
+  transition: left 0.25s ease;
+  min-width: 0; overflow: hidden;
+}
+
+.inner { height: 100%; overflow-y: auto; overflow-x: hidden; }
+
+@media (max-width: 980px) {
+  .main { left: 0 !important; }
+}

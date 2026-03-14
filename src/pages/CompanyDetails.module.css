@@ -1,0 +1,92 @@
+.page { display: flex; flex-direction: column; min-height: 100%; }
+.content { padding: 18px; min-width: 0; }
+.layout { display: grid; grid-template-columns: 310px minmax(0,1fr) 340px; gap: 18px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.leftPanel  { position: sticky; top: 0; max-height: calc(100vh - var(--header-height) - 80px); overflow-y: auto; }
+.rightPanel { position: sticky; top: 0; max-height: calc(100vh - var(--header-height) - 80px); overflow-y: auto; display: flex; flex-direction: column; }
+
+/* ── Left panel ── */
+.profile { padding: 20px 18px 10px; display: flex; gap: 14px; align-items: flex-start; }
+.avatar  { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg,#d8e9ff,#edf6ff); border: 1px solid var(--line); display: grid; place-items: center; font-size: 20px; font-weight: 700; color: var(--blue); flex: 0 0 auto; }
+.h1      { font-size: 20px; font-weight: 800; margin: 0 0 4px; line-height: 1.2; }
+.notesBox { font-size: 13px; line-height: 1.6; color: var(--text); }
+.scoreLabel { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+
+/* ── Centre panel header ── */
+.centrePanel { min-width: 0; }
+
+.centreHdr {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--line-2);
+  display: grid;
+  gap: 10px;
+}
+.centreHdrTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.centreName   { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+
+/* Status badge row */
+.badgeRow { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* KPI strip */
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+}
+.kpiCard {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.kpiLabel {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.kpiValue {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+
+/* Tabs + content */
+.tabContent  { padding: 18px; overflow-y: auto; max-height: calc(100vh - 320px); }
+.infoGrid    { display: grid; gap: 16px; }
+
+/* Two-column grid for overview summary cards */
+.overviewGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ── Right panel — workflow console ── */
+.dealToolbar { padding: 12px 14px; display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--line-2); }
+.miniInput   { flex: 1 1 120px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; outline: none; min-width: 0; }
+.dealFilter  { border: 1px solid var(--line); background: white; color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+.dealFilterActive { background: var(--blue-soft); border-color: #cfe0ff; color: var(--blue); }
+.dealList    { padding: 14px; display: grid; gap: 12px; overflow-y: auto; flex: 1; }
+.emptyCards  { padding: 32px; text-align: center; color: var(--muted); font-size: 13px; }
+.dealCard    { border: 1px solid var(--line); border-radius: 14px; background: white; padding: 14px; display: grid; gap: 10px; }
+.dealTop     { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.dealName    { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.dealAmount  { font-size: 18px; font-weight: 800; }
+.dealMeta    { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dealField   { display: grid; gap: 3px; }
+.dealFieldLabel { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+.dealFieldValue { font-size: 13px; }
+
+@media (max-width: 1400px) {
+  .layout { grid-template-columns: 290px minmax(0,1fr) 300px; }
+}
+@media (max-width: 1200px) {
+  .overviewGrid { grid-template-columns: 1fr; }
+  .kpiRow { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+  .leftPanel, .rightPanel { position: static; max-height: none; }
+  .tabContent { max-height: none; }
+}

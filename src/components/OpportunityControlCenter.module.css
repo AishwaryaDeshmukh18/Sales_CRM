@@ -1,0 +1,50 @@
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  flex: 1;
+  min-width: 260px;
+  max-width: 340px;
+  align-self: flex-start;
+}
+.header {
+  padding: 16px 18px;
+  font-size: 14px; font-weight: 800;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.queue {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line-2);
+}
+.queue:last-child { border-bottom: 0; }
+.queueHead {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 10px; margin-bottom: 12px;
+}
+.queueTitle { font-size: 13px; font-weight: 700; color: var(--text); }
+.queueDesc { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+.badge {
+  font-size: 11px; font-weight: 700;
+  padding: 3px 9px; border-radius: 999px;
+  white-space: nowrap; flex-shrink: 0;
+  border: 1px solid;
+}
+.info    { color: var(--blue);   background: #eef5ff; border-color: #d9e7ff; }
+.pending { color: var(--orange); background: #fff7df; border-color: #fde7a4; }
+.purple  { color: var(--purple); background: #f1ebff; border-color: #ddd0ff; }
+.blocked { color: var(--red);    background: #ffeded; border-color: #ffc6c6; }
+
+.statsGrid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.stat {
+  background: var(--panel-2);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.statLabel { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.statValue { font-size: 20px; font-weight: 800; color: var(--text); margin-top: 4px; }

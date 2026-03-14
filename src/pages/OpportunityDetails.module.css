@@ -1,0 +1,47 @@
+.page { display: flex; flex-direction: column; min-height: 100%; }
+.content { padding: 18px; min-width: 0; }
+.layout { display: grid; grid-template-columns: 330px minmax(0,1fr) 360px; gap: 18px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.leftPanel { position: sticky; top: 0; max-height: calc(100vh - var(--header-height) - 80px); overflow-y: auto; }
+.rightPanel { position: sticky; top: 0; max-height: calc(100vh - var(--header-height) - 80px); overflow-y: auto; display: flex; flex-direction: column; }
+.centrePanel { min-width: 0; }
+
+.profile { padding: 20px 18px 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.h1 { font-size: 22px; font-weight: 800; margin: 0 0 4px; line-height: 1.2; }
+
+.centreHeader { padding: 18px 18px 14px; border-bottom: 1px solid var(--line-2); }
+.tabContent { padding: 18px; overflow-y: auto; max-height: calc(100vh - 255px); }
+.infoGrid { display: grid; gap: 16px; }
+
+.scoreLabel { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+
+/* Stage progression */
+.stageProgress { display: grid; gap: 0; }
+.stageStep { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line-2); }
+.stageStep:last-child { border-bottom: 0; }
+.stageNode { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex: 0 0 28px; }
+.stageReached .stageNode { background: var(--blue); color: white; }
+.stagePending .stageNode { background: var(--line); color: var(--muted); }
+.stageInfo { display: flex; flex-direction: column; }
+
+/* Log box */
+.logBox { margin-top: 14px; display: grid; gap: 8px; }
+.logInput { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 13px; resize: none; outline: none; }
+.logInput:focus { border-color: #9abcf3; }
+
+/* Right panel */
+.dealToolbar { padding: 12px 14px; display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--line-2); }
+.miniInput { flex: 1 1 120px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; outline: none; min-width: 0; }
+.dealFilter { border: 1px solid var(--line); background: white; color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+.dealFilterActive { background: var(--blue-soft); border-color: #cfe0ff; color: var(--blue); }
+.dealList { padding: 14px; display: grid; gap: 12px; overflow-y: auto; flex: 1; }
+.dealCard { border: 1px solid var(--line); border-radius: 14px; background: white; padding: 14px; display: grid; gap: 10px; }
+.dealTop { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.dealName { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.dealAmount { font-size: 18px; font-weight: 800; }
+.dealMeta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dealFieldLabel { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+.dealFieldValue { font-size: 13px; word-break: break-word; }
+
+@media (max-width: 1400px) { .layout { grid-template-columns: 300px minmax(0,1fr) 320px; } }
+@media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } .leftPanel, .rightPanel { position: static; max-height: none; } }
